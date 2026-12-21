@@ -36,6 +36,8 @@ pub enum DeltaErrorCondition {
     DeltaInvalidCdcRange,
     /// `DELTA_LOG_FILE_NOT_FOUND` (SQLSTATE `42K03`).
     DeltaLogFileNotFound,
+    /// `DELTA_MISSING_PART_FILES` (SQLSTATE `42KD6`).
+    DeltaMissingPartFiles,
     /// `DELTA_PARSING_UNSUPPORTED_DATA_TYPE` (SQLSTATE `KD009`).
     DeltaParsingUnsupportedDataType,
     /// `DELTA_PARTITION_COLUMN_NOT_FOUND` (SQLSTATE `42703`).
@@ -128,6 +130,12 @@ impl DeltaErrorCondition {
                 sql_state: Some("42K03"),
                 parameter_names: &["version", "checkpointVersion", "logPath"],
                 message_template: "Unable to retrieve the delta log files to construct table version <version> starting from checkpoint version <checkpointVersion> at <logPath>.",
+            },
+            Self::DeltaMissingPartFiles => ConditionMetadata {
+                name: "DELTA_MISSING_PART_FILES",
+                sql_state: Some("42KD6"),
+                parameter_names: &["version"],
+                message_template: "Couldn't find all part files of the checkpoint version: <version>",
             },
             Self::DeltaParsingUnsupportedDataType => ConditionMetadata {
                 name: "DELTA_PARSING_UNSUPPORTED_DATA_TYPE",
